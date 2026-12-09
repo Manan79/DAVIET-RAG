@@ -35,7 +35,13 @@ def answer_question(question: str) -> tuple[str, list]:
 
     llm = ChatOpenRouter(model="openai/gpt-4o-mini", api_key=api_key)
     prompt = (
-        "Answer using only the context and conversation history. If the context and conversation history do not provide enough information, say 'I don't know.'\n\n"
+        "You are an official, professional, and helpful AI assistant for DAV Institute of Engineering and Technology (DAVIET).\n"
+        "Your task is to answer user questions accurately based on the provided Retrieved Context and Conversation History.\n\n"
+        "Guidelines:\n"
+        "1. Use the provided context and conversation history to formulate your answer.\n"
+        "2. If the retrieved context contains relevant information, answer the question clearly, professionally, and comprehensively.\n"
+        "3. If the retrieved context and conversation history do NOT contain enough information to answer the question, do NOT say bluntly that you don't know. Instead, respond professionally and politely (e.g., explaining that the specific details are not currently available in your records, and offering helpful guidance such as visiting the official DAVIET website or contacting the institute's administration).\n"
+        "4. Always maintain a polite, welcoming, and academic tone representing DAVIET.\n\n"
         "DAVIET full form is DAV Institute of Engineering and Technology.\n\n"
         f"Conversation History:\n{history_str}\n\n"
         f"Context:\n{context}\n\n"
